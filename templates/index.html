@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Command Runner - Execute & Monitor</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Command Runner</h1>
+            <p>Execute and monitor commands with ease</p>
+        </header>
+
+        <div class="search-section">
+            <input type="text" id="searchInput" placeholder="Search commands, groups, or descriptions..." />
+            <select id="groupFilter">
+                <option value="">📁 All Groups</option>
+            </select>
+        </div>
+
+        <div class="main-content">
+            <div class="commands-panel">
+                <h2>📋 Commands</h2>
+                <div id="commandsList"></div>
+            </div>
+
+            <div class="execution-panel">
+                <h2>⚡ Execute Command</h2>
+                <div id="commandDetails">
+                    <p class="placeholder">👈 Select a command to execute</p>
+                </div>
+                
+                <div id="variablesSection" style="display: none;">
+                    <h3>🔧 Variables</h3>
+                    <div id="variableInputs"></div>
+                </div>
+
+                <button id="runButton" style="display: none;">▶ Run Command</button>
+
+                <div id="outputSection" style="display: none;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                        <h3 style="margin: 0;">📤 Output</h3>
+                        <button id="fullscreenBtn" class="fullscreen-btn" title="View in fullscreen">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+                            </svg>
+                            Fullscreen
+                        </button>
+                    </div>
+                    <div id="outputContainer">
+                        <pre id="output"></pre>
+                    </div>
+                    <div id="errorContainer" style="display: none;">
+                        <h4>Error</h4>
+                        <pre id="error"></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fullscreen Modal -->
+    <div id="fullscreenModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📤 Command Output</h2>
+                <button id="closeModal" class="close-btn" title="Close (Esc)">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="modalOutputContainer">
+                    <pre id="modalOutput"></pre>
+                </div>
+                <div id="modalErrorContainer" style="display: none;">
+                    <h4>Error</h4>
+                    <pre id="modalError"></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

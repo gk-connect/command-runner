@@ -1,0 +1,52 @@
+[
+    {
+        "name": "Describe Scalable Targets",
+        "cmd": "aws application-autoscaling describe-scalable-targets --service-namespace ecs --resource-ids service/{{cluster_name}}/{{service_name}} --profile {{profile}}",
+        "group": "ECS"
+    },
+    {
+        "name": "List ECS Services",
+        "cmd": "aws ecs list-services --cluster {{cluster_name}} --profile {{profile}}",
+        "group": "ECS"
+    },
+    {
+        "name": "Describe ECS Service",
+        "cmd": "aws ecs describe-services --cluster {{cluster_name}} --services {{service_name}} --profile {{profile}}",
+        "group": "ECS"
+    },
+    {
+        "name": "List S3 Buckets",
+        "cmd": "aws s3 ls --profile {{profile}}",
+        "group": "S3"
+    },
+    {
+        "name": "List Objects in Bucket",
+        "cmd": "aws s3 ls s3://{{bucket_name}} --profile {{profile}}",
+        "group": "S3"
+    },
+    {
+        "name": "List EC2 Instances",
+        "cmd": "aws ec2 describe-instances --profile {{profile}} --query 'Reservations[*].Instances[*].[InstanceId,State.Name,InstanceType]' --output table",
+        "group": "EC2"
+    },
+    {
+        "name": "Get Pod Logs",
+        "cmd": "kubectl logs {{pod_name}} -n {{namespace}}",
+        "group": "Kubernetes"
+    },
+    {
+        "name": "List Pods",
+        "cmd": "kubectl get pods -n {{namespace}}",
+        "group": "Kubernetes"
+    },
+    {
+        "name": "Docker Container Logs",
+        "cmd": "docker logs {{container_name}}",
+        "group": "Docker"
+    },
+    {
+        "name": "List Docker Containers",
+        "cmd": "docker ps -a",
+        "group": "Docker"
+    }
+]
